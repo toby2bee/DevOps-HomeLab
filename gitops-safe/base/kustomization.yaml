@@ -14,6 +14,8 @@ resources:
 - postgres.yaml
 - backend.yaml
 - frontend.yaml
+- hpa.yaml
+- network-policies.yaml
 
 # We'll add these in order to avoid dependency issues:
 # 1. ✅ Core infrastructure (Redis, Postgres) ← COMPLETED
