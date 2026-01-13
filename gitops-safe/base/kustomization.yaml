@@ -16,6 +16,7 @@ resources:
 - frontend.yaml
 - hpa.yaml
 - network-policies.yaml
+- ingress.yaml
 
 # We'll add these in order to avoid dependency issues:
 # 1. ✅ Core infrastructure (Redis, Postgres) ← COMPLETED

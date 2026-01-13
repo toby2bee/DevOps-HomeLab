@@ -1,0 +1,121 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: humor-game-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: 2beereal.local
+    http:
+      paths:
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /api
+        pathType: Prefix
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /health
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /metrics
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /debug
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - host: 2beereal.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /api
+        pathType: Prefix
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /health
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /metrics
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /debug
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - host: app.2beereal.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /health
+        pathType: Prefix
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /health
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /metrics
+        pathType: Exact
+      - backend:
+          service:
+            name: backend
+            port:
+              number: 3001
+        path: /debug
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
